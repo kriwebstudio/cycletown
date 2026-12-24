@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cycle Town RR Nagar | Premier Multi-Brand Bicycle Showroom in Bengaluru</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandGreen: '#4EA71E',
+                        brandGreenHover: '#3f8a17',
+                        brandDark: '#111111',
+                        brandSurface: '#1a1a1a',
+                        brandLight: '#F6F7F8',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Diagonal Clip-Paths inspired by Cycle Town RR Nagar visiting card */
+        @media (min-width: 1024px) {
+            .hero-left-clip {
+                clip-path: polygon(0 0, 100% 0, 86% 100%, 0% 100%);
+            }
+            .hero-right-clip {
+                clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+            }
+            .hero-accent-stripe {
+                clip-path: polygon(0 0, 100% 0, 40% 100%, 0% 100%);
+            }
+        }
+        /* Smooth Modal Animation */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal {
+            animation: modalFadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-brandLight text-brandDark font-sans antialiased selection:bg-brandGreen selection:text-white">
+
+    <!-- 1. Sticky Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Left: Custom SVG Logo -->
+                <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-gray-50 group-hover:bg-brandGreen/10 transition-colors p-1">
+                        <!-- Custom Mountain Bike & Gear Emblem SVG -->
+                        <svg viewBox="0 0 100 100" class="w-10 h-10 text-brandDark group-hover:text-brandGreen transition-colors" fill="currentColor" aria-hidden="true">
+                            <!-- Lower Gear -->
+                            <path d="M50 64c-11 0-20 7-23 16l6 3c2-6 9-11 17-11s15 5 17 11l6-3c-3-9-12-16-23-16z"/>
+                            <path d="M50 74l-4 14h8l-4-14zM33 70l-11 9 6 6 9-11-4-4zm34 0l-4 4 9 11 6-6-11-9zM24 58l-13 3 2 8 13-3-2-8zm52 0l-2 8 13 3 2-8-13-3z"/>
+                            <!-- Divider Bar -->
+                            <rect x="8" y="55" width="84" height="4" rx="2"/>
+                            <!-- Rear Wheel -->
+                            <circle cx="28" cy="40" r="12" fill="none" stroke="currentColor" stroke-width="3.5"/>
+                            <circle cx="28" cy="40" r="2.5"/>
+                            <!-- Front Wheel -->
+                            <circle cx="72" cy="40" r="12" fill="none" stroke="currentColor" stroke-width="3.5"/>
+                            <circle cx="72" cy="40" r="2.5"/>
+                            <!-- Mountain Bike Frame -->
+                            <path d="M28 40 L46 22 L62 22 L72 40 M46 22 L46 40 L28 40 M46 40 L60 22" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Handlebar & Seat -->
+                            <path d="M58 18 L66 18 M40 19 L49 19" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="leading-none">
+                        <div class="font-display font-black text-xl tracking-tight text-brandDark">CYCLE TOWN</div>
+                        <div class="text-xs font-bold tracking-[0.2em] text-brandGreen mt-0.5">RR NAGAR</div>
+                    </div>
+                </a>
+
+                <!-- Center Navigation Links (Desktop) -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-gray-700">
+                    <a href="#home" class="hover:text-brandGreen transition-colors">Home</a>
+                    <a href="#brands" class="hover:text-brandGreen transition-colors">Brands</a>
+                    <a href="#services" class="hover:text-brandGreen transition-colors">Services</a>
+                    <a href="#offers" class="hover:text-brandGreen transition-colors">Offers</a>
+                    <a href="#accessories" class="hover:text-brandGreen transition-colors">Accessories</a>
+                    <a href="#contact" class="hover:text-brandGreen transition-colors">Contact</a>
+                </nav>
+
+                <!-- Right Actions (Desktop) -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="tel:+917996644276" class="flex items-center gap-2 text-sm font-bold text-brandDark hover:text-brandGreen transition-colors px-2 py-2">
+                        <svg class="w-4 h-4 text-brandGreen" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+                        </svg>
+                        +91 79966 44276
+                    </a>
+                    <button onclick="openBookingModal('Free Pickup & Drop Service')" class="bg-brandGreen hover:bg-brandGreenHover text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all active:scale-95">
+                        Book Service
+                    </button>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-brandDark hover:bg-gray-100 focus:outline-none" aria-label="Toggle menu">
+                    <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+                    </svg>
+                    <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-gray-700 hover:bg-brandLight hover:text-brandGreen">Home</a>
+            <a href="#brands" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-gray-700 hover:bg-brandLight hover:text-brandGreen">Brands</a>
+            <a href="#services" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-gray-700 hover:bg-brandLight hover:text-brandGreen">Services</a>
+            <a href="#offers" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-gray-700 hover:bg-brandLight hover:text-brandGreen">Offers</a>
+            <a href="#accessories" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-gray-700 hover:bg-brandLight hover:text-brandGreen">Accessories</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-gray-700 hover:bg-brandLight hover:text-brandGreen">Contact</a>
+            <div class="pt-3 border-t border-gray-100 flex flex-col gap-3">
+                <a href="tel:+917996644276" class="w-full text-center border border-gray-200 text-brandDark font-bold py-3 rounded-xl hover:border-brandGreen">
+                    Call +91 79966 44276
+                </a>
+                <button onclick="openBookingModal('Free Pickup & Drop Service'); toggleMobileMenu();" class="w-full bg-brandGreen hover:bg-brandGreenHover text-white font-bold py-3 rounded-xl shadow-md">
+                    Book Service
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Bold Diagonal Split Hero Section -->
+    <section id="home" class="relative bg-brandDark overflow-hidden">
+        <!-- Decorative Left Green Stripe -->
+        <div class="hidden lg:block absolute top-0 left-0 w-24 h-full bg-brandGreen hero-accent-stripe z-10 opacity-90"></div>
+
+        <div class="relative max-w-7xl mx-auto lg:min-h-[600px] flex flex-col lg:flex-row items-stretch">
+            <!-- Left Dark Angled Panel -->
+            <div class="relative z-20 w-full lg:w-[58%] bg-brandDark hero-left-clip px-6 sm:px-10 lg:pl-16 lg:pr-24 pt-14 pb-20 lg:py-20 flex flex-col justify-center">
+                <!-- Offer Badge -->
+                <div class="inline-flex items-center gap-2 self-start bg-brandGreen text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-lg mb-6">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z"/>
+                    </svg>
+                    SALE UPTO 20% OFF ON SELECTED BRANDS
+                </div>
+
+                <!-- Headline -->
+                <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.1] text-white tracking-tight">
+                    15+ National &amp; International Brands Under One Roof
+                </h1>
+
+                <!-- Green Subtext -->
+                <p class="mt-5 text-xs sm:text-sm font-extrabold tracking-[0.15em] text-brandGreen uppercase">
+                    SALES &nbsp;|&nbsp; SERVICE &nbsp;|&nbsp; EXCHANGE &nbsp;|&nbsp; EMI &nbsp;|&nbsp; ACCESSORIES
+                </p>
+
+                <!-- Short Description -->
+                <p class="mt-4 text-gray-300 text-base sm:text-lg leading-relaxed max-w-xl">
+                    Rajarajeshwari Nagar's premier multi-brand bicycle showroom. Find your perfect ride, get expert service, and trade in your old bike.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                    <a href="#brands" class="inline-flex items-center justify-center gap-2 bg-brandGreen hover:bg-brandGreenHover text-white font-bold text-base px-7 py-3.5 rounded-xl shadow-lg hover:shadow-brandGreen/30 transition-all active:scale-95">
+                        Explore Bikes
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                        </svg>
+                    </a>
+                    <a href="tel:+917996644276" class="inline-flex items-center justify-center gap-2 border-2 border-white/80 hover:border-brandGreen hover:bg-brandGreen/10 text-white font-bold text-base px-7 py-3.5 rounded-xl transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+                        </svg>
+                        Call 79966 44276
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Side: Dynamic Cycling Photography -->
+            <div class="relative w-full lg:w-[48%] lg:-ml-[6%] min-h-[300px] sm:min-h-[400px] lg:min-h-full bg-brandSurface hero-right-clip overflow-hidden">
+                <!-- Diagonal Green Accent Border -->
+                <div class="hidden lg:block absolute inset-y-0 left-0 w-3 bg-brandGreen z-10"></div>
+                <img 
+                    src="https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=1200&q=85" 
+                    alt="Cyclists riding road and mountain bikes" 
+                    onerror="this.onerror=null;this.src='https://placehold.co/900x700/1a1a1a/4EA71E?text=Cycle+Town+RR+Nagar';"
+                    class="w-full h-full object-cover object-center"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-brandDark/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-brandDark/30"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Floating Services & Highlights Strip (Overlapping Hero Bottom) -->
+    <section class="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 lg:-mt-12">
+        <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-5 sm:p-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 lg:gap-3 divide-y sm:divide-y-0 sm:gap-y-5 lg:divide-x divide-gray-100">
+                <!-- Highlight 1 -->
+                <div class="flex items-center gap-3 pt-3 sm:pt-0 lg:px-3 first:pt-0">
+                    <span class="flex-shrink-0 w-8 h-8 rounded-full bg-brandGreen/15 text-brandGreen flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                    </span>
+                    <span class="text-xs sm:text-sm font-bold text-brandDark leading-snug">Free Pickup &amp; Drop for Service</span>
+                </div>
+                <!-- Highlight 2 -->
+                <div class="flex items-center gap-3 pt-3 sm:pt-0 lg:px-3">
+                    <span class="flex-shrink-0 w-8 h-8 rounded-full bg-brandGreen/15 text-brandGreen flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                    </span>
+                    <span class="text-xs sm:text-sm font-bold text-brandDark leading-snug">Free Delivery for New Cycle</span>
+                </div>
+                <!-- Highlight 3 -->
+                <div class="flex items-center gap-3 pt-3 sm:pt-0 lg:px-3">
+                    <span class="flex-shrink-0 w-8 h-8 rounded-full bg-brandGreen/15 text-brandGreen flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                    </span>
+                    <span class="text-xs sm:text-sm font-bold text-brandDark leading-snug">2 Complimentary Free Services</span>
+                </div>
+                <!-- Highlight 4 -->
+                <div class="flex items-center gap-3 pt-3 sm:pt-0 lg:px-3">
+                    <span class="flex-shrink-0 w-8 h-8 rounded-full bg-brandGreen/15 text-brandGreen flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                    </span>
+                    <span class="text-xs sm:text-sm font-bold text-brandDark leading-snug">1 Year Maintenance Free</span>
+                </div>
+                <!-- Highlight 5 -->
+                <div class="flex items-center gap-3 pt-3 sm:pt-0 lg:px-3">
+                    <span class="flex-shrink-0 w-8 h-8 rounded-full bg-brandGreen/15 text-brandGreen flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                    </span>
+                    <span class="text-xs sm:text-sm font-bold text-brandDark leading-snug">Bajaj Finserv EMI</span>
+                </div>
+                <!-- Highlight 6 -->
+                <div class="flex items-center gap-3 pt-3 sm:pt-0 lg:px-3">
+                    <span class="flex-shrink-0 w-8 h-8 rounded-full bg-brandGreen/15 text-brandGreen flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                    </span>
+                    <span class="text-xs sm:text-sm font-bold text-brandDark leading-snug">Shimano Genuine Spares</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Top Brands Section -->
+    <section id="brands" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-1.5 h-8 bg-brandGreen rounded-full"></div>
+                <h2 class="font-display font-black text-2xl sm:text-3xl tracking-tight text-brandDark uppercase">
+                    TOP BRANDS AT CYCLE TOWN
+                </h2>
+            </div>
+            <p class="text-sm text-gray-600 font-medium">15+ National &amp; International bicycle brands available for test rides.</p>
+        </div>
+
+        <!-- Clean Grid of 13+ Brands -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+            <!-- Brand Cards -->
+            <div class="bg-white rounded-2xl border border-gray-200 hover:border-brandGreen p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group cursor-pointer" onclick="openBookingModal('New Cycle Inquiry', 'Hero Cycles')">
+                <span class="font-display font-black text-xl text-red-600 tracking-tight group-hover:scale-105 transition-transform">HERO</span>
+                <span class="text-[11px] font-bold tracking-widest text-gray-500 uppercase">CYCLES</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 hover:border-brandGreen p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group cursor-pointer" onclick="openBookingModal('New Cycle Inquiry', 'Firefox')">
+                <span class="font-display font-black text-xl italic text-orange-500 tracking-tight group-hover:scale-105 transition-transform">FIREFOX</span>
+                <span class="text-[11px] font-semibold text-gray-400 uppercase mt-0.5">Bikes</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 hover:border-brandGreen p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group cursor-pointer" onclick="openBookingModal('New Cycle Inquiry', 'Giant')">
+                <span class="font-display font-black text-2xl italic text-blue-800 tracking-tight group-hover:scale-105 transition-transform">GIANT</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 hover:border-brandGreen p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group cursor-pointer" onclick="openBookingModal('New Cycle Inquiry', 'Merida')">
+                <span class="font-display font-black text-xl italic text-brandDark tracking-wide group-hover:scale-105 transition-transform">MERIDA</span>
+                <span class="w-10 h-1 bg-brandGreen rounded-full mt-1"></span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 hover:border-brandGreen p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group cursor-pointer" onclick="openBookingModal('New Cycle Inquiry', 'Ninety One')">
+                <span class="font-display font-black text-2xl text-brandGreen leading-none group-hover:scale-105 transition-transform">91</span>
+                <span class="text-[11px] font-bold tracking-wider text-brandGreen uppercase mt-0.5">NINETY ONE</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 hover:border-brandGreen p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group cursor-pointer" onclick="openBookingModal('New Cycle Inquiry', 'Trinx')">
+                <span class="font-display font-black text-2xl italic text-cyan-600 tracking-tight group-hover:scale-105 transition-transform">TRINX</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 hover:border-brandGreen p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group cursor-pointer" onclick="openBookingModal('New Cycle Inquiry', 'Hero Lectro')">
+                <span class="font-display font-black text-lg text-red-600 leading-none group-hover:scale-105 transition-transform">HERO <span class="text-blue-600">LECTRO</span></span>
+                <span class="text-[10px] font-bold tracking-widest text-gray-400 uppercase mt-1">E-Cycles</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 hover:border-brandGreen p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group cursor-pointer" onclick="openBookingModal('New Cycle Inquiry', 'cult.sport')">
+                <span class="font-display font-bold text-xl text-brandDark tracking-tight group-hover:scale-105 transition-transform">cult.sport</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 hover:border-brandGreen p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group cursor-pointer" onclick="openBookingModal('New Cycle Inquiry', 'BSA')">
+                <span class="font-display font-black text-2xl italic text-orange-500 tracking-wide group-hover:scale-105 transition-transform">BSA</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 hover:border-brandGreen p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group cursor-pointer" onclick="openBookingModal('New Cycle Inquiry', 'Stryder')">
+                <span class="font-display font-black text-lg text-blue-700 tracking-wide group-hover:scale-105 transition-transform">STRYDER</span>
+                <span class="text-[10px] font-semibold text-gray-500 uppercase mt-0.5">A TATA Product</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 hover:border-brandGreen p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group cursor-pointer" onclick="openBookingModal('New Cycle Inquiry', 'Fantom Bikes')">
+                <span class="font-display font-black text-xl italic text-orange-600 tracking-tight group-hover:scale-105 transition-transform">FANTOM</span>
+                <span class="text-[10px] font-bold tracking-widest text-gray-500 uppercase">BIKES</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 hover:border-brandGreen p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group cursor-pointer" onclick="openBookingModal('New Cycle Inquiry', 'Hercules')">
+                <span class="font-display font-black text-lg text-white bg-brandDark px-3 py-1 rounded-lg tracking-wider group-hover:bg-brandGreen transition-colors">HERCULES</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 hover:border-brandGreen p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group cursor-pointer" onclick="openBookingModal('New Cycle Inquiry', 'Caya')">
+                <span class="font-display font-black text-2xl text-amber-500 tracking-wider group-hover:scale-105 transition-transform">CAYA</span>
+            </div>
+            <div class="bg-brandGreen/10 rounded-2xl border border-dashed border-brandGreen p-6 flex flex-col items-center justify-center text-center hover:bg-brandGreen hover:text-white transition-all group cursor-pointer col-span-2 sm:col-span-1" onclick="openBookingModal('Test Ride')">
+                <span class="font-display font-black text-xl text-brandGreen group-hover:text-white">+ More</span>
+                <span class="text-xs font-bold text-brandDark/70 group-hover:text-white/90 mt-1">Book a Test Ride →</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Core Services & Offers Section -->
+    <section id="services" class="py-16 sm:py-20 bg-white border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brandGreen font-extrabold text-xs uppercase tracking-[0.2em]">Why Ride With Us</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl text-brandDark mt-2">
+                    Complete Showroom Services
+                </h2>
+                <p class="text-gray-600 mt-3 text-sm sm:text-base">Everything you need for your cycling journey—from easy financing and exchanges to expert Shimano repairs.</p>
+            </div>
+
+            <!-- Interactive Service Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-brandLight rounded-2xl p-6 border border-gray-200 hover:border-brandGreen hover:shadow-lg transition-all group flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-brandGreen text-white flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-brandDark">Multi Brands</h3>
+                    <p class="text-sm text-gray-600 mt-2 flex-1">MTB, Hybrid, Road, Kids &amp; Electric cycles from 15+ trusted brands under one roof.</p>
+                </div>
+
+                <div class="bg-brandLight rounded-2xl p-6 border border-gray-200 hover:border-brandGreen hover:shadow-lg transition-all group flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-brandDark text-brandGreen flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-brandDark">Exchange on Old Bicycles</h3>
+                    <p class="text-sm text-gray-600 mt-2 flex-1">Trade in your old cycle and upgrade to a brand new ride at the best exchange value.</p>
+                    <button onclick="openBookingModal('Old Cycle Exchange')" class="mt-4 text-left text-xs font-extrabold text-brandGreen hover:underline uppercase tracking-wider">Check Value →</button>
+                </div>
+
+                <div class="bg-brandLight rounded-2xl p-6 border border-gray-200 hover:border-brandGreen hover:shadow-lg transition-all group flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-brandDark">Bajaj Finserv EMI</h3>
+                    <p class="text-sm text-gray-600 mt-2 flex-1">Instant approval &amp; easy monthly installments available on all major cycle brands.</p>
+                    <button onclick="openBookingModal('EMI Details')" class="mt-4 text-left text-xs font-extrabold text-brandGreen hover:underline uppercase tracking-wider">EMI Details →</button>
+                </div>
+
+                <div class="bg-brandLight rounded-2xl p-6 border border-gray-200 hover:border-brandGreen hover:shadow-lg transition-all group flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-brandGreen text-white flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-brandDark">Shimano Genuine Spares</h3>
+                    <p class="text-sm text-gray-600 mt-2 flex-1">100% authentic gears, derailleurs, brake pads &amp; chains for peak riding safety.</p>
+                </div>
+
+                <div class="bg-brandLight rounded-2xl p-6 border border-gray-200 hover:border-brandGreen hover:shadow-lg transition-all group flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-brandDark text-brandGreen flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-brandDark">Riders Club</h3>
+                    <p class="text-sm text-gray-600 mt-2 flex-1">Join our local RR Nagar cycling community for weekend rides and fitness trails.</p>
+                </div>
+
+                <div class="bg-brandLight rounded-2xl p-6 border border-gray-200 hover:border-brandGreen hover:shadow-lg transition-all group flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-brandGreen text-white flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-brandDark">Best in Class Service</h3>
+                    <p class="text-sm text-gray-600 mt-2 flex-1">Certified mechanics with free pickup &amp; drop service right from your doorstep.</p>
+                    <button onclick="openBookingModal('Free Pickup & Drop Service')" class="mt-4 text-left text-xs font-extrabold text-brandGreen hover:underline uppercase tracking-wider">Book Pickup →</button>
+                </div>
+
+                <div class="bg-brandLight rounded-2xl p-6 border border-gray-200 hover:border-brandGreen hover:shadow-lg transition-all group flex flex-col sm:col-span-2">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4 h-full">
+                        <div class="w-12 h-12 flex-shrink-0 rounded-xl bg-orange-500 text-white flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-display font-bold text-lg text-brandDark">Service Camps</h3>
+                            <p class="text-sm text-gray-600 mt-1">We organize regular apartment &amp; community bicycle service camps across RR Nagar and Bengaluru.</p>
+                        </div>
+                        <button onclick="openBookingModal('Free Pickup & Drop Service', 'Community Service Camp')" class="bg-brandDark hover:bg-brandGreen text-white text-xs font-bold px-5 py-3 rounded-xl whitespace-nowrap transition-colors">
+                            Host a Camp
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bold Green-Accented Sale Banner -->
+            <div id="offers" class="mt-12 bg-brandDark rounded-3xl p-8 sm:p-10 relative overflow-hidden border-l-8 border-brandGreen shadow-xl">
+                <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-brandGreen/15 -skew-x-12 translate-x-10 pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                    <div>
+                        <span class="inline-block bg-brandGreen text-white text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-full mb-3">Limited Time Showroom Offer</span>
+                        <h3 class="font-display font-black text-3xl sm:text-4xl text-white">
+                            SALE UP TO <span class="text-brandGreen">20% OFF</span>
+                        </h3>
+                        <p class="text-gray-300 text-sm sm:text-base mt-2">
+                            On selected brands — plus 2 Complimentary Free Services, 1 Year Maintenance Free &amp; Free Accessories!
+                        </p>
+                    </div>
+                    <button onclick="openBookingModal('New Cycle Inquiry', '20% Off Offer')" class="bg-brandGreen hover:bg-brandGreenHover text-white font-bold px-8 py-4 rounded-xl shadow-lg whitespace-nowrap transition-all active:scale-95">
+                        Claim Offer Now →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Complimentary Free Accessories Section -->
+    <section id="accessories" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <div class="flex items-center gap-3">
+                    <div class="w-1.5 h-8 bg-brandGreen rounded-full"></div>
+                    <h2 class="font-display font-black text-2xl sm:text-3xl tracking-tight text-brandDark uppercase">
+                        Complimentary Free Accessories
+                    </h2>
+                </div>
+                <p class="text-gray-600 text-sm sm:text-base mt-2">Every new cycle purchase comes bundled with essential riding gear at zero extra cost.</p>
+            </div>
+
+            <!-- Interactive Tab Switcher -->
+            <div class="inline-flex bg-white p-1.5 rounded-2xl border border-gray-200 shadow-sm self-start md:self-auto">
+                <button id="tabAdult" onclick="switchAccessoryTab('adult')" class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all bg-brandGreen text-white shadow">
+                    Adult Cycle (6)
+                </button>
+                <button id="tabKids" onclick="switchAccessoryTab('kids')" class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all text-gray-600 hover:text-brandDark">
+                    Kids Cycle (5)
+                </button>
+            </div>
+        </div>
+
+        <!-- Adult Cycle Accessories Grid -->
+        <div id="gridAdult" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 text-center hover:border-brandGreen hover:shadow-md transition-all">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-brandGreen/10 text-brandGreen flex items-center justify-center mb-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+                </div>
+                <h4 class="font-display font-bold text-sm text-brandDark">Lock</h4>
+                <span class="text-[11px] font-bold text-brandGreen uppercase">Free</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 text-center hover:border-brandGreen hover:shadow-md transition-all">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-brandGreen/10 text-brandGreen flex items-center justify-center mb-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>
+                </div>
+                <h4 class="font-display font-bold text-sm text-brandDark">Bell</h4>
+                <span class="text-[11px] font-bold text-brandGreen uppercase">Free</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 text-center hover:border-brandGreen hover:shadow-md transition-all">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-brandGreen/10 text-brandGreen flex items-center justify-center mb-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-4-15h8m-5 15h2m-7 0h12"/></svg>
+                </div>
+                <h4 class="font-display font-bold text-sm text-brandDark">Pump</h4>
+                <span class="text-[11px] font-bold text-brandGreen uppercase">Free</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 text-center hover:border-brandGreen hover:shadow-md transition-all">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-brandGreen/10 text-brandGreen flex items-center justify-center mb-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3"/></svg>
+                </div>
+                <h4 class="font-display font-bold text-sm text-brandDark">Bottle Holder</h4>
+                <span class="text-[11px] font-bold text-brandGreen uppercase">Free</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 text-center hover:border-brandGreen hover:shadow-md transition-all">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-brandGreen/10 text-brandGreen flex items-center justify-center mb-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+                </div>
+                <h4 class="font-display font-bold text-sm text-brandDark">Mudguard</h4>
+                <span class="text-[11px] font-bold text-brandGreen uppercase">Free</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 text-center hover:border-brandGreen hover:shadow-md transition-all">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-brandGreen/10 text-brandGreen flex items-center justify-center mb-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                </div>
+                <h4 class="font-display font-bold text-sm text-brandDark">Seat Cover</h4>
+                <span class="text-[11px] font-bold text-brandGreen uppercase">Free</span>
+            </div>
+        </div>
+
+        <!-- Kids Cycle Accessories Grid (Hidden by default) -->
+        <div id="gridKids" class="hidden grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 text-center hover:border-pink-400 hover:shadow-md transition-all">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-pink-50 text-pink-500 flex items-center justify-center mb-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>
+                </div>
+                <h4 class="font-display font-bold text-sm text-brandDark">Bell</h4>
+                <span class="text-[11px] font-bold text-brandGreen uppercase">Free</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 text-center hover:border-pink-400 hover:shadow-md transition-all">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-pink-50 text-pink-500 flex items-center justify-center mb-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-4-15h8m-5 15h2m-7 0h12"/></svg>
+                </div>
+                <h4 class="font-display font-bold text-sm text-brandDark">Pump</h4>
+                <span class="text-[11px] font-bold text-brandGreen uppercase">Free</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 text-center hover:border-pink-400 hover:shadow-md transition-all">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-pink-50 text-pink-500 flex items-center justify-center mb-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/></svg>
+                </div>
+                <h4 class="font-display font-bold text-sm text-brandDark">Basket</h4>
+                <span class="text-[11px] font-bold text-brandGreen uppercase">Free</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 text-center hover:border-pink-400 hover:shadow-md transition-all">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-pink-50 text-pink-500 flex items-center justify-center mb-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+                </div>
+                <h4 class="font-display font-bold text-sm text-brandDark">Back Support</h4>
+                <span class="text-[11px] font-bold text-brandGreen uppercase">Free</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 text-center hover:border-pink-400 hover:shadow-md transition-all">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-pink-50 text-pink-500 flex items-center justify-center mb-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <h4 class="font-display font-bold text-sm text-brandDark">Mirror</h4>
+                <span class="text-[11px] font-bold text-brandGreen uppercase">Free</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Sleek Black Footer with Vibrant Green Top Border -->
+    <footer id="contact" class="bg-brandDark text-white border-t-4 border-brandGreen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Left Column: Brand & Tagline -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center p-1">
+                            <svg viewBox="0 0 100 100" class="w-9 h-9 text-white" fill="currentColor">
+                                <path d="M50 64c-11 0-20 7-23 16l6 3c2-6 9-11 17-11s15 5 17 11l6-3c-3-9-12-16-23-16z"/>
+                                <path d="M50 74l-4 14h8l-4-14zM33 70l-11 9 6 6 9-11-4-4zm34 0l-4 4 9 11 6-6-11-9z"/>
+                                <rect x="8" y="55" width="84" height="4" rx="2"/>
+                                <circle cx="28" cy="40" r="12" fill="none" stroke="currentColor" stroke-width="4"/>
+                                <circle cx="72" cy="40" r="12" fill="none" stroke="currentColor" stroke-width="4"/>
+                                <path d="M28 40 L46 22 L62 22 L72 40 M46 22 L46 40 L28 40 M46 40 L60 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="leading-none">
+                            <div class="font-display font-black text-xl tracking-tight text-white">CYCLE TOWN</div>
+                            <div class="text-xs font-bold tracking-[0.2em] text-brandGreen mt-0.5">RR NAGAR</div>
+                        </div>
+                    </div>
+                    <p class="text-sm font-semibold text-gray-300 mt-3">
+                        Sales • Service • Exchange • EMI • Accessories
+                    </p>
+                    <p class="text-xs text-gray-400 mt-3 leading-relaxed">
+                        Your neighborhood multi-brand bicycle destination in Rajarajeshwari Nagar, Bengaluru.
+                    </p>
+                </div>
+
+                <!-- Middle Column: Contact Info -->
+                <div class="space-y-3 text-sm">
+                    <h4 class="font-display font-bold text-white text-base mb-3">Visit Showroom</h4>
+                    <div class="flex items-start gap-3 text-gray-300">
+                        <svg class="w-5 h-5 text-brandGreen flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                        <span>
+                            No 11, Ground Floor, BEML Layout, 5th A Stage, H V Halli, Spr Nisarga Enclave, Rajarajeshwari Nagar, Bangalore 560098
+                            <br><span class="text-brandGreen font-semibold text-xs">Landmark: Opposite to Lalith Castle International School</span>
+                        </span>
+                    </div>
+                    <a href="tel:+917996644276" class="flex items-center gap-3 text-gray-300 hover:text-brandGreen transition-colors">
+                        <svg class="w-5 h-5 text-brandGreen flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                        +91 79966 44276
+                    </a>
+                    <a href="mailto:cycletownrrnagar@gmail.com" class="flex items-center gap-3 text-gray-300 hover:text-brandGreen transition-colors">
+                        <svg class="w-5 h-5 text-brandGreen flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                        cycletownrrnagar@gmail.com
+                    </a>
+                </div>
+
+                <!-- Right Column: Social, Hours & Map Card -->
+                <div class="space-y-4">
+                    <h4 class="font-display font-bold text-white text-base">Follow Us</h4>
+                    <div class="flex items-center gap-3 text-sm text-gray-300">
+                        <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 flex items-center justify-center text-white font-bold text-xs">IG</span>
+                        <a href="https://instagram.com/cycle_town_rr_nagar" target="_blank" rel="noopener noreferrer" class="hover:text-brandGreen transition-colors font-semibold">@cycle_town_rr_nagar</a>
+                    </div>
+                    <div class="flex items-center gap-3 text-sm text-gray-300">
+                        <svg class="w-5 h-5 text-brandGreen" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>Open Daily: 9:30 AM – 8:30 PM</span>
+                    </div>
+                    <!-- Clean Stylized Map/Directions Card -->
+                    <a href="https://www.google.com/maps/search/?api=1&query=Cycle+Town+RR+Nagar+BEML+Layout+5th+A+Stage+Bangalore+560098" target="_blank" rel="noopener noreferrer" class="block mt-3 bg-brandSurface border border-white/10 hover:border-brandGreen rounded-2xl p-4 transition-all group">
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-xs font-bold text-brandGreen uppercase tracking-wider">Google Maps</div>
+                                <div class="text-sm font-bold text-white group-hover:text-brandGreen transition-colors mt-0.5">Get Directions →</div>
+                            </div>
+                            <div class="w-11 h-11 rounded-xl bg-brandGreen/20 text-brandGreen flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-white/10 py-5 px-4 text-center text-xs text-gray-400">
+            &copy; 2026 Cycle Town RR Nagar. All Rights Reserved. | Powered by <span class="text-brandGreen font-bold">Kri Web Studio</span>
+        </div>
+    </footer>
+
+    <!-- 7. Interactive 'Book Service / Test Ride / Exchange' Modal -->
+    <div id="bookingModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden animate-modal">
+            <!-- Modal Header -->
+            <div class="bg-brandDark px-6 py-5 flex items-center justify-between border-b-4 border-brandGreen">
+                <div>
+                    <h3 class="font-display font-black text-xl text-white">Book Service / Inquiry</h3>
+                    <p class="text-xs text-brandGreen font-semibold mt-0.5">Cycle Town RR Nagar • +91 79966 44276</p>
+                </div>
+                <button onclick="closeBookingModal()" class="text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors" aria-label="Close modal">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Modal Form -->
+            <form id="bookingForm" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Your Name *</label>
+                        <input type="text" id="custName" required placeholder="e.g. Rahul Kumar" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-brandGreen focus:ring-2 focus:ring-brandGreen/20 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Phone Number *</label>
+                        <input type="tel" id="custPhone" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-brandGreen focus:ring-2 focus:ring-brandGreen/20 outline-none text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Service Type *</label>
+                    <select id="serviceType" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-brandGreen focus:ring-2 focus:ring-brandGreen/20 outline-none text-sm bg-white">
+                        <option value="Free Pickup & Drop Service">Free Pickup &amp; Drop Service</option>
+                        <option value="New Cycle Inquiry">New Cycle Inquiry</option>
+                        <option value="Old Cycle Exchange">Old Cycle Exchange</option>
+                        <option value="Test Ride">Test Ride</option>
+                        <option value="EMI Details">EMI Details</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Bike Brand / Model</label>
+                        <input type="text" id="bikeModel" placeholder="e.g. Hero / Firefox MTB" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-brandGreen focus:ring-2 focus:ring-brandGreen/20 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Preferred Date</label>
+                        <input type="date" id="prefDate" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-brandGreen focus:ring-2 focus:ring-brandGreen/20 outline-none text-sm">
+                    </div>
+                </div>
+
+                <!-- Confirmation Banner (Hidden initially) -->
+                <div id="formSuccess" class="hidden bg-brandGreen/10 border border-brandGreen text-brandDark rounded-xl p-4 text-sm font-medium">
+                    ✅ Request received! Our RR Nagar team will call you shortly to confirm.
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <button type="submit" class="flex-1 bg-brandDark hover:bg-gray-800 text-white font-bold py-3 rounded-xl text-sm transition-colors">
+                        Confirm Request
+                    </button>
+                    <button type="button" onclick="sendViaWhatsApp()" class="flex-1 bg-brandGreen hover:bg-brandGreenHover text-white font-bold py-3 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 shadow-md">
+                        Send on WhatsApp
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactivity -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIconOpen = document.getElementById('menuIconOpen');
+        const menuIconClose = document.getElementById('menuIconClose');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('hidden');
+            menuIconClose.classList.toggle('hidden');
+        }
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+            });
+        });
+
+        // Complimentary Accessories Tab Switcher
+        function switchAccessoryTab(type) {
+            const tabAdult = document.getElementById('tabAdult');
+            const tabKids = document.getElementById('tabKids');
+            const gridAdult = document.getElementById('gridAdult');
+            const gridKids = document.getElementById('gridKids');
+
+            if (type === 'adult') {
+                tabAdult.classList.add('bg-brandGreen', 'text-white', 'shadow');
+                tabAdult.classList.remove('text-gray-600');
+                tabKids.classList.remove('bg-brandGreen', 'text-white', 'shadow');
+                tabKids.classList.add('text-gray-600');
+                gridAdult.classList.remove('hidden');
+                gridAdult.classList.add('grid');
+                gridKids.classList.add('hidden');
+                gridKids.classList.remove('grid');
+            } else {
+                tabKids.classList.add('bg-brandGreen', 'text-white', 'shadow');
+                tabKids.classList.remove('text-gray-600');
+                tabAdult.classList.remove('bg-brandGreen', 'text-white', 'shadow');
+                tabAdult.classList.add('text-gray-600');
+                gridKids.classList.remove('hidden');
+                gridKids.classList.add('grid');
+                gridAdult.classList.add('hidden');
+                gridAdult.classList.remove('grid');
+            }
+        }
+
+        // Booking Modal Controls
+        const bookingModal = document.getElementById('bookingModal');
+        const formSuccess = document.getElementById('formSuccess');
+
+        function openBookingModal(service = 'Free Pickup & Drop Service', brand = '') {
+            document.getElementById('serviceType').value = service;
+            if (brand) document.getElementById('bikeModel').value = brand;
+            formSuccess.classList.add('hidden');
+            bookingModal.classList.remove('hidden');
+            bookingModal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            bookingModal.classList.add('hidden');
+            bookingModal.classList.remove('flex');
+        }
+
+        bookingModal.addEventListener('click', (e) => {
+            if (e.target === bookingModal) closeBookingModal();
+        });
+
+        // Handle On-Page Form Submit
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            formSuccess.classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('bookingForm').reset();
+            }, 400);
+        });
+
+        // Send Booking Details directly via WhatsApp
+        function sendViaWhatsApp() {
+            const name = document.getElementById('custName').value.trim() || 'Customer';
+            const phone = document.getElementById('custPhone').value.trim() || 'Not provided';
+            const service = document.getElementById('serviceType').value;
+            const bike = document.getElementById('bikeModel').value.trim() || 'Any';
+            const date = document.getElementById('prefDate').value || 'Flexible';
+
+            const message = `Hi Cycle Town RR Nagar!%0A` +
+                `*Request:* ${encodeURIComponent(service)}%0A` +
+                `*Name:* ${encodeURIComponent(name)}%0A` +
+                `*Phone:* ${encodeURIComponent(phone)}%0A` +
+                `*Bike Brand/Model:* ${encodeURIComponent(bike)}%0A` +
+                `*Preferred Date:* ${encodeURIComponent(date)}`;
+
+            window.open(`https://wa.me/917996644276?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>
