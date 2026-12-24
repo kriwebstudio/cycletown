@@ -60,27 +60,33 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <!-- Left: Custom SVG Logo -->
-                <a href="#home" class="flex items-center gap-3 group focus:outline-none">
-                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-gray-50 group-hover:bg-brandGreen/10 transition-colors p-1">
-                        <!-- Custom Mountain Bike & Gear Emblem SVG -->
-                        <svg viewBox="0 0 100 100" class="w-10 h-10 text-brandDark group-hover:text-brandGreen transition-colors" fill="currentColor" aria-hidden="true">
-                            <!-- Lower Gear -->
-                            <path d="M50 64c-11 0-20 7-23 16l6 3c2-6 9-11 17-11s15 5 17 11l6-3c-3-9-12-16-23-16z"/>
-                            <path d="M50 74l-4 14h8l-4-14zM33 70l-11 9 6 6 9-11-4-4zm34 0l-4 4 9 11 6-6-11-9zM24 58l-13 3 2 8 13-3-2-8zm52 0l-2 8 13 3 2-8-13-3z"/>
-                            <!-- Divider Bar -->
-                            <rect x="8" y="55" width="84" height="4" rx="2"/>
+                <a href="#home" class="flex items-center gap-3 group focus:outline-none shrink-0">
+                    <div class="h-14 w-auto min-w-[3.5rem] flex items-center justify-center rounded-xl bg-gray-50 group-hover:bg-brandGreen/10 transition-colors p-1.5 shrink-0">
+                        <!-- Custom Mountain Bike & Gear Emblem SVG with generous viewBox padding -->
+                        <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet" class="h-12 w-12 object-contain text-brandDark group-hover:text-brandGreen transition-colors overflow-visible" fill="currentColor" aria-label="Cycle Town Logo">
                             <!-- Rear Wheel -->
-                            <circle cx="28" cy="40" r="12" fill="none" stroke="currentColor" stroke-width="3.5"/>
-                            <circle cx="28" cy="40" r="2.5"/>
+                            <circle cx="32" cy="46" r="14" fill="none" stroke="currentColor" stroke-width="3.5"/>
+                            <circle cx="32" cy="46" r="2.8"/>
                             <!-- Front Wheel -->
-                            <circle cx="72" cy="40" r="12" fill="none" stroke="currentColor" stroke-width="3.5"/>
-                            <circle cx="72" cy="40" r="2.5"/>
+                            <circle cx="88" cy="46" r="14" fill="none" stroke="currentColor" stroke-width="3.5"/>
+                            <circle cx="88" cy="46" r="2.8"/>
                             <!-- Mountain Bike Frame -->
-                            <path d="M28 40 L46 22 L62 22 L72 40 M46 22 L46 40 L28 40 M46 40 L60 22" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            <!-- Handlebar & Seat -->
-                            <path d="M58 18 L66 18 M40 19 L49 19" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
-                        </svg>
-                    </div>
+                            <path d="M32 46 L54 24 L74 24 L88 46 M54 24 L54 46 L32 46 M54 46 L72 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Handlebars & Seat -->
+                            <path d="M68 18 L80 18 L74 24 M46 20 L58 20" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Divider Bar -->
+                            <rect x="8" y="65" width="104" height="4.5" rx="2.25"/>
+                            <!-- Lower Gear Ring & Teeth (fully inside viewBox) -->
+                            <path d="M26 78 C32 98 45 106 60 106 C75 106 88 98 94 78 L84 78 C80 91 71 97 60 97 C49 97 40 91 36 78 Z"/>
+                            <path d="M56 104 L54 114 L66 114 L64 104 Z"/>
+                            <path d="M40 99 L34 108 L44 112 L48 102 Z"/>
+                            <path d="M80 99 L86 108 L76 112 L72 102 Z"/>
+                            <path d="M28 88 L19 94 L25 103 L34 96 Z"/>
+                            <path d="M92 88 L101 94 L95 103 L86 96 Z"/>
+                            <path d="M24 76 L14 78 L16 88 L26 85 Z"/>
+                <!-- Left: Cycle Town RR Nagar Official Logo -->
+                <a href="#home" class="flex items-center gap-3 group focus:outline-none py-1">
+                    <img src="logo.png" alt="Cycle Town RR Nagar Logo" class="h-14 w-auto object-contain" />
                     <div class="leading-none">
                         <div class="font-display font-black text-xl tracking-tight text-brandDark">CYCLE TOWN</div>
                         <div class="text-xs font-bold tracking-[0.2em] text-brandGreen mt-0.5">RR NAGAR</div>
@@ -541,15 +547,8 @@
                 <!-- Left Column: Brand & Tagline -->
                 <div>
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center p-1">
-                            <svg viewBox="0 0 100 100" class="w-9 h-9 text-white" fill="currentColor">
-                                <path d="M50 64c-11 0-20 7-23 16l6 3c2-6 9-11 17-11s15 5 17 11l6-3c-3-9-12-16-23-16z"/>
-                                <path d="M50 74l-4 14h8l-4-14zM33 70l-11 9 6 6 9-11-4-4zm34 0l-4 4 9 11 6-6-11-9z"/>
-                                <rect x="8" y="55" width="84" height="4" rx="2"/>
-                                <circle cx="28" cy="40" r="12" fill="none" stroke="currentColor" stroke-width="4"/>
-                                <circle cx="72" cy="40" r="12" fill="none" stroke="currentColor" stroke-width="4"/>
-                                <path d="M28 40 L46 22 L62 22 L72 40 M46 22 L46 40 L28 40 M46 40 L60 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-                            </svg>
+                        <div class="bg-white p-2 rounded-lg inline-block">
+                            <img src="logo.png" alt="Cycle Town RR Nagar Logo" class="h-14 w-auto object-contain" />
                         </div>
                         <div class="leading-none">
                             <div class="font-display font-black text-xl tracking-tight text-white">CYCLE TOWN</div>
