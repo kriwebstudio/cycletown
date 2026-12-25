@@ -297,6 +297,32 @@
             <div class="bg-white rounded-2xl border border-gray-200 hover:border-brandGreen p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group cursor-pointer" onclick="openBookingModal('New Cycle Inquiry', 'Caya')">
                 <span class="font-display font-black text-2xl text-amber-500 tracking-wider group-hover:scale-105 transition-transform">CAYA</span>
             </div>
+            <!-- Newly Added Brand: ALLWYN (White Card with img + fallback emblem) -->
+            <div class="bg-white rounded-2xl border border-gray-200 hover:border-brandGreen p-5 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group cursor-pointer min-h-[108px]" onclick="openBookingModal('New Cycle Inquiry', 'Allwyn')">
+                <img src="allwyn.jpg" alt="Allwyn Cycles" class="h-12 w-auto object-contain group-hover:scale-105 transition-transform" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <div class="hidden flex flex-col items-center justify-center group-hover:scale-105 transition-transform">
+                    <span class="font-display font-black text-2xl text-red-600 leading-none tracking-tight">A</span>
+                    <span class="font-display font-black text-lg text-brandDark tracking-tight leading-tight">ALLWYN</span>
+                    <span class="text-[9px] font-bold tracking-widest text-gray-500 uppercase">Since 1993</span>
+                </div>
+            </div>
+            <!-- Newly Added Brand: COSMIC (Black Card with img + fallback emblem) -->
+            <div class="bg-black rounded-2xl border border-gray-800 hover:border-brandGreen p-5 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group cursor-pointer min-h-[108px]" onclick="openBookingModal('New Cycle Inquiry', 'Cosmic')">
+                <img src="cosmic.jpg" alt="Cosmic Bicycles" class="h-12 w-auto object-contain group-hover:scale-105 transition-transform" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <div class="hidden flex flex-col items-center justify-center group-hover:scale-105 transition-transform">
+                    <div class="w-12 h-1 bg-red-600 rounded-full mb-1"></div>
+                    <span class="font-display font-black text-xl italic text-gray-300 tracking-wider leading-none">COSMIC</span>
+                    <span class="text-[9px] font-bold tracking-widest text-gray-500 uppercase mt-1">Bicycles</span>
+                </div>
+            </div>
+            <!-- Newly Added Brand: LUCIFIRE BIKES (Black Card with img + fallback emblem) -->
+            <div class="bg-black rounded-2xl border border-gray-800 hover:border-brandGreen p-5 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group cursor-pointer min-h-[108px]" onclick="openBookingModal('New Cycle Inquiry', 'Lucifire Bikes')">
+                <img src="lucifire.jpg" alt="Lucifire Bikes" class="h-12 w-auto object-contain group-hover:scale-105 transition-transform" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <div class="hidden flex flex-col items-center justify-center group-hover:scale-105 transition-transform">
+                    <span class="font-display font-black text-lg italic text-red-600 tracking-wide leading-none">LUCIFIRE</span>
+                    <span class="text-[10px] font-bold tracking-[0.28em] text-white uppercase mt-1">BIKES</span>
+                </div>
+            </div>
             <div class="bg-brandGreen/10 rounded-2xl border border-dashed border-brandGreen p-6 flex flex-col items-center justify-center text-center hover:bg-brandGreen hover:text-white transition-all group cursor-pointer col-span-2 sm:col-span-1" onclick="openBookingModal('Test Ride')">
                 <span class="font-display font-black text-xl text-brandGreen group-hover:text-white">+ More</span>
                 <span class="text-xs font-bold text-brandDark/70 group-hover:text-white/90 mt-1">Book a Test Ride →</span>
@@ -544,7 +570,7 @@
                     <div class="flex items-start gap-3 text-gray-300">
                         <svg class="w-5 h-5 text-brandGreen flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
                         <span>
-                            No 11, Ground Floor, BEML Layout, 5th A Stage, H V Halli, Spr Nisarga Enclave, Rajarajeshwari Nagar, Bangalore 560098
+                            No 11, Ground Floor, BEML Layout, 5th A Stage, H V Halli, Shubhodaya Enclave, Rajarajeshwari Nagar, Bangalore 560098
                             <br><span class="text-brandGreen font-semibold text-xs">Landmark: Opposite to Lalith Castle International School</span>
                         </span>
                     </div>
@@ -567,7 +593,7 @@
                     </div>
                     <div class="flex items-center gap-3 text-sm text-gray-300">
                         <svg class="w-5 h-5 text-brandGreen" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <span>Open Daily: 9:30 AM – 8:30 PM</span>
+                        <span>Open Daily: 10:00 AM – 9:00 PM</span>
                     </div>
                     <!-- Clean Stylized Map/Directions Card -->
                     <a href="https://www.google.com/maps/search/?api=1&query=Cycle+Town+RR+Nagar+BEML+Layout+5th+A+Stage+Bangalore+560098" target="_blank" rel="noopener noreferrer" class="block mt-3 bg-brandSurface border border-white/10 hover:border-brandGreen rounded-2xl p-4 transition-all group">
